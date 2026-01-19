@@ -27,7 +27,7 @@ def get_embedding_model():
 @st.cache_resource
 def get_llm(api_key):
     return ChatGoogleGenerativeAI(
-        model="gemini-1.5-flash",
+        model="gemini-flash-latest",
         google_api_key=api_key,
         temperature=0.3
     )
@@ -137,4 +137,5 @@ if prompt := st.chat_input("Ask a question about your PDF..."):
                 # Save to history
                 st.session_state.messages.append({"role": "assistant", "content": response.content})
     else:
+
         st.error("Please upload a PDF first!")
